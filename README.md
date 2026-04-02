@@ -1,0 +1,1 @@
+# artificial-intelligence-atividade12
