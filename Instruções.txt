@@ -1,0 +1,22 @@
+COMPILANDO E EXECUTANDO O PROGRAMA
+
+1.	Compilação:
+No terminal, navegue até a pasta do projeto e execute o comando: make
+O arquivo Makefile irá compilar automaticamente todos os arquivos necessários.
+
+2.	Execução:
+Após a compilação, execute o comando: make run
+Ou então: ./atv3.exe
+
+3.	Limpeza:
+Caso deseje remover o arquivo executavel gerado, execute o comando: make clean
+
+4.	Utilizando o programa:
+Ao executar, o programa exibirá um menu. O usuário deve:
+- Escolher o algoritmo de otimização
+- Escolher a função objetivo
+- Escolher a dimensão dessa função.
+
+O programa então executa o algoritmo escolhido e imprime o vetor da melhor solução encontrada e o valor da função objetivo nessa solução.
+
+OBS: os resultados podem variar entre as execuções. Para uma melhor análise, execute os algoritmos mais de uma vez.
