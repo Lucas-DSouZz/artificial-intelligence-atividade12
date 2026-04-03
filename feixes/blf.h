@@ -9,6 +9,6 @@
 
 #include "../funcoes/funcoes.h"
 
-void busca_local_por_feixes(Funcao f, int n, double max, double min);
+void busca_local_por_feixes(Funcao f, const char *nome,int n, double max, double min);
 
 #endif

@@ -20,3 +20,13 @@ Ao executar, o programa exibirá um menu. O usuário deve:
 O programa então executa o algoritmo escolhido e imprime o vetor da melhor solução encontrada e o valor da função objetivo nessa solução.
 
 OBS: os resultados podem variar entre as execuções. Para uma melhor análise, execute os algoritmos mais de uma vez.
+
+5. Geração dos dados para gráficos:
+Durante a execução, o programa gera automaticamente arquivos .csv contendo iterações, valor da solução atual e melhor avlor encontrado.
+
+Os arquivos são salvos em "graficos/csv", no formato "algoritmo_função_hora-minuto-segundo".
+
+6. Geração dos gráficos:
+Para gerar os gráficos a partir dos arquivos .csv, utilize o script em Python, execuntado o comando: python3 graficos/plot.py graficos/csv/arquivo.csv
+
+O script irá gerar um arquivo .png no mesmo diretório do .csv, contendo curva da solução atual e curva da melhor solução.

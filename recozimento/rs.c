@@ -7,6 +7,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
+#include <time.h>
 
 #include "rs.h"
 #include "../utils/aleatorio.h"
@@ -15,26 +16,44 @@
 #include "../utils/vetor.h"
 #include "../utils/vizinho.h"
 
-void recozimento_simulado(Funcao f, int n, double max, double min) {
+#define BETA_MAX 100.0
+#define BETA_PASSO 1.01
+#define T_INC 50
+#define I_MAX 200000
+
+void recozimento_simulado(Funcao f, const char *nome, int n, double max, double min) {
     double x[n], x_novo[n], melhor[n];
+
+    //  Arquivo para salvas os resultados a cada iteração.
+    FILE *arquivo;
+    char nome_arquivo[200];
+
+    time_t t = time(NULL);
+    struct tm tm = *localtime(&t);
+
+    sprintf(nome_arquivo, "graficos/csv/Recozimento_%s_%02d-%02d-%02d.csv", 
+            nome, tm.tm_hour, tm.tm_min, tm.tm_sec);
+
+    arquivo = fopen(nome_arquivo, "w");
+    if (arquivo == NULL) {
+        printf("Erro ao criar o arquivo de resultados.\n");
+        return;
+    }
+
+    fprintf(arquivo, "iteracao,atual,melhor\n");
+    //  .
 
     //  Inicialização dos vetores e parâmetros.
     solucao_aleatoria(x, n, max, min);
     copia_vetor(melhor, x, n);
 
     double beta = 0.001;
-    double beta_max = 100.0;
-    double beta_passo = 1.025;
-
-    int t_inc = 100;
+    double passo = (max - min) * 0.1;
     int i = 0;
-    int i_max = 100000;
-
-    double passo = (max - min) * 0.05;
     //  .
 
     //  Recozimento simulado.
-    while ((beta < beta_max) && (i < i_max)) {
+    while ((beta < BETA_MAX) && (i < I_MAX)) {
         //  Gera um vizinho.
         vizinho(x, x_novo, n, passo);
         limites(x_novo, n, max, min);
@@ -58,11 +77,13 @@ void recozimento_simulado(Funcao f, int n, double max, double min) {
             copia_vetor(melhor, x, n);
         }
 
+        fprintf(arquivo, "%d,%f,%f\n", i, fx, f(melhor, n));  // Salva a iteração, a solução atual e a melhor solução.
+
         i++;
 
         //  Atualiza o parâmetro beta.
-        if (i % t_inc == 0) {
-            beta *= beta_passo;
+        if (i % T_INC == 0) {
+            beta *= BETA_PASSO;
         }
 
         //  Passo diminui aos poucos, com limite.
@@ -79,5 +100,8 @@ void recozimento_simulado(Funcao f, int n, double max, double min) {
     }
 
     printf("\nSolucao: f(x) = %f\n", f(melhor, n));
+    printf("Resultados salvos em: %s\n", nome_arquivo);
     //  .
+
+    fclose(arquivo);
 }

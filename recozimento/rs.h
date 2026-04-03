@@ -1,7 +1,7 @@
 //  ================================
 //  Felipe Rovigatti Delfino
 //  Lucas de Souza Silva
-//  Mateus Carrinho Joaquim
+//  Matheus Carrinho Joaquim
 //  ================================
 
 #ifndef RS_H
@@ -9,6 +9,6 @@
 
 #include "../funcoes/funcoes.h"
 
-void recozimento_simulado(Funcao f, int n, double max, double min);
+void recozimento_simulado(Funcao f, const char *nome, int n, double max, double min);
 
 #endif

@@ -16,6 +16,7 @@
 #define TRACO printf("--------------------------------\n")
 
 void menu() {
+    char *nome;
     int algoritmo;
     int funcao;
     int aux;
@@ -80,14 +81,17 @@ void menu() {
                 switch (funcao) {
                     case 1:
                         f = rastrigin;
+                        nome = "Rastrigin";
                         max = 5.12; min = -5.12;
                         break;
                     case 2:
                         f = rosenbrock;
+                        nome = "Rosenbrock";
                         max = 2.048; min = -2.048;
                         break;
                     case 3:
                         f = griewank;
+                        nome = "Griewank";
                         max = 600; min = -600;
                         break;
                     default:
@@ -115,10 +119,10 @@ void menu() {
 
         switch (algoritmo) {
             case 1:
-                recozimento_simulado(f, n, max, min);
+                recozimento_simulado(f, nome, n, max, min);
                 LINHA;
                 while (TRUE) {
-                    printf("Pressine '0' para voltar ao menu.\n"
+                    printf("Pressione '0' para voltar ao menu.\n"
                             "> ");
                     scanf("%d", &aux);
                     if (aux == 0) { 
@@ -129,10 +133,10 @@ void menu() {
                 }
                 break;
             case 2:
-                busca_local_por_feixes(f, n, max, min);
+                busca_local_por_feixes(f, nome, n, max, min);
                 LINHA;
                 while (TRUE) {
-                    printf("Pressine '0' para voltar ao menu.\n"
+                    printf("Pressione '0' para voltar ao menu.\n"
                             "> ");
                     scanf("%d", &aux);
                     if (aux == 0) { 
